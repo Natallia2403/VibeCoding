@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма регистрации</title>
+    <style>
+        /* Общие стили для страницы */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+
+        /* Контейнер формы */
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Заголовок формы */
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Группы полей ввода */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        /* Стили для подписей (label) */
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Звездочка для обязательных полей */
+        .required {
+            color: red;
+        }
+
+        /* Поля ввода */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+        }
+
+        /* Чекбоксы */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+
+        /* Кнопки */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #5a6268;
+        }
+
+        /* Сообщения об ошибках */
+        .error-message {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none; /* Скрыто по умолчанию */
+        }
+
+        /* Сообщение об успехе */
+        .success-message {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+            display: none; /* Скрыто по умолчанию */
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Регистрация</h2>
+    
+    <!-- Форма -->
+    <form id="registrationForm" novalidate>
+        
+        <!-- Фамилия -->
+        <div class="form-group">
+            <label for="lastName">Фамилия <span class="required">*</span></label>
+            <input type="text" id="lastName" name="lastName" placeholder="Введите фамилию">
+            <div class="error-message" id="lastNameError"></div>
+        </div>
+
+        <!-- Имя -->
+        <div class="form-group">
+            <label for="firstName">Имя <span class="required">*</span></label>
+            <input type="text" id="firstName" name="firstName" placeholder="Введите имя">
+            <div class="error-message" id="firstNameError"></div>
+        </div>
+
+        <!-- Никнэйм -->
+        <div class="form-group">
+            <label for="nickname">Никнэйм <span class="required">*</span></label>
+            <input type="text" id="nickname" name="nickname" placeholder="Введите никнейм">
+            <div class="error-message" id="nicknameError"></div>
+        </div>
+
+        <!-- Имэйл -->
+        <div class="form-group">
+            <label for="email">Имэйл <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="Введите email">
+            <div class="error-message" id="emailError"></div>
+        </div>
+
+        <!-- Телефон -->
+        <div class="form-group">
+            <label for="phone">Телефон <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="Введите телефон">
+            <div class="error-message" id="phoneError"></div>
+        </div>
+
+        <!-- Согласие на обработку данных -->
+        <div class="checkbox-group">
+            <input type="checkbox" id="dataConsent" name="dataConsent">
+            <label for="dataConsent">Согласие на обработку данных <span class="required">*</span></label>
+        </div>
+        <div class="error-message" id="dataConsentError"></div>
+
+        <!-- Согласие на рассылку -->
+        <div class="checkbox-group">
+            <input type="checkbox" id="mailingConsent" name="mailingConsent">
+            <label for="mailingConsent">Согласие на рассылку</label>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="button-group">
+            <button type="submit" class="btn-submit">Отправить</button>
+            <button type="button" class="btn-cancel" id="cancelBtn">Отмена</button>
+        </div>
+
+        <!-- Сообщение об успехе -->
+        <div class="success-message" id="successMessage">Спасибо! Сообщение отправлено.</div>
+    </form>
+</div>
+
+<script>
+    // Получаем ссылки на элементы DOM
+    const form = document.getElementById('registrationForm');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const successMessage = document.getElementById('successMessage');
+
+    // Объект с правилами валидации для каждого поля
+    const validationRules = {
+        lastName: {
+            minLength: 4,
+            maxLength: 10,
+            required: true,
+            pattern: /^[а-яА-ЯёЁa-zA-Z]+$/, // Только буквы (кириллица и латиница)
+            errorMessage: "Фамилия должна содержать от 4 до 10 символов и только буквы."
+        },
+        firstName: {
+            minLength: 4,
+            maxLength: 10,
+            required: true,
+            pattern: /^[а-яА-ЯёЁa-zA-Z]+$/, // Только буквы
+            errorMessage: "Имя должно содержать от 4 до 10 символов и только буквы."
+        },
+        nickname: {
+            minLength: 3,
+            maxLength: 6,
+            required: true,
+            pattern: /^[a-zA-Z0-9]+$/, // Только буквы и цифры (латиница)
+            errorMessage: "Никнэйм должен содержать от 3 до 6 символов (буквы и цифры)."
+        },
+        email: {
+            minLength: 8,
+            maxLength: 10,
+            required: true,
+            // Проверка формата: содержит @ и точку после @, только латинские буквы, цифры, @ и точка
+            pattern: /^[a-zA-Z0-9@\.]{8,10}$/, 
+            customValidator: function(value) {
+                // Дополнительная проверка структуры email
+                const atIndex = value.indexOf('@');
+                if (atIndex === -1 || atIndex === 0 || atIndex === value.length - 1) return false;
+                
+                const domainPart = value.substring(atIndex + 1);
+                if (!domainPart.includes('.')) return false;
+                
+                // Убедимся, что после точки есть символы (домен верхнего уровня)
+                const lastDotIndex = domainPart.lastIndexOf('.');
+                if (lastDotIndex === domainPart.length - 1) return false;
+
+                return true;
+            },
+            errorMessage: "Имэйл должен быть от 8 до 10 символов, содержать @ и точку после @, только латинские буквы, цифры, @ и ."
+        },
+        phone: {
+            minLength: 11,
+            maxLength: 11,
+            required: true,
+            pattern: /^\d{11}$/, // Ровно 11 цифр
+            errorMessage: "Телефон должен содержать ровно 11 цифр."
+        },
+        dataConsent: {
+            required: true,
+            isCheckbox: true,
+            errorMessage: "Необходимо согласие на обработку данных."
+        }
+    };
+
+    /**
+     * Функция для отображения ошибки под полем
+     * @param {string} fieldId - ID поля
+     * @param {string} message - Текст ошибки
+     */
+    function showError(fieldId, message) {
+        const errorElement = document.getElementById(`${fieldId}Error`);
+        if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    }
+
+    /**
+     * Функция для скрытия ошибки под полем
+     * @param {string} fieldId - ID поля
+     */
+    function hideError(fieldId) {
+        const errorElement = document.getElementById(`${fieldId}Error`);
+        if (errorElement) {
+            errorElement.textContent = '';
+            errorElement.style.display = 'none';
+        }
+    }
+
+    /**
+     * Валидация одного поля
+     * @param {string} fieldId - ID поля
+     * @returns {boolean} - Результат валидации
+     */
+    function validateField(fieldId) {
+        const element = document.getElementById(fieldId);
+        const rule = validationRules[fieldId];
+        let isValid = true;
+        let value = '';
+
+        if (!element || !rule) return true; // Если правила нет или элемент не найден, считаем валидным
+
+        if (rule.isCheckbox) {
+            // Для чекбокса проверяем состояние checked
+            if (rule.required && !element.checked) {
+                isValid = false;
+                showError(fieldId, rule.errorMessage);
+            } else {
+                hideError(fieldId);
+            }
+            return isValid;
+        }
+
+        value = element.value.trim();
+
+        // Проверка обязательности
+        if (rule.required && value === '') {
+            isValid = false;
+            showError(fieldId, "Поле обязательно к заполнению.");
+            return isValid;
+        }
+
+        // Если поле необязательное и пустое, то оно валидно
+        if (!rule.required && value === '') {
+            hideError(fieldId);
+            return true;
+        }
+
+        // Проверка длины
+        if (value.length < rule.minLength || value.length > rule.maxLength) {
+            isValid = false;
+            showError(fieldId, rule.errorMessage);
+            return isValid;
+        }
+
+        // Проверка регулярным выражением (если есть)
+        if (rule.pattern && !rule.pattern.test(value)) {
+            isValid = false;
+            showError(fieldId, rule.errorMessage);
+            return isValid;
+        }
+
+        // Пользовательская функция валидации (для email)
+        if (rule.customValidator && !rule.customValidator(value)) {
+            isValid = false;
+            showError(fieldId, rule.errorMessage);
+            return isValid;
+        }
+
+        // Если все проверки пройдены
+        hideError(fieldId);
+        return isValid;
+    }
+
+    /**
+     * Обработчик события отправки формы
+     */
+
+
+import { createClient } from '@supabase/supabase-js'
+
+const supabase = createClient(
+  'https://uvokcmkzbseonxygvpxf.supabase.co',  // замени на свой Project URL
+  'sb_publishable_RIyOm1Il8RQfyTRe5beh4Q_8MPjEA1w'                   // замени на свой anon public key
+)
+
+// Предполагая, что у тебя уже есть объект formData, содержащий данные формы
+async function submit(formData) {
+  const { data, error } = await supabase
+    .from('users')
+    .insert([
+      {
+        last_name: formData.lastName,        // Фамилия
+        first_name: formData.firstName,      // Имя
+        nickname: formData.nickname,         // Никнэйм
+        email: formData.email,               // Имэйл
+        phone: formData.phone,               // Телефон
+        data_consent: formData.dataConsent,  // Согласие на обработку данных (boolean)
+        newsletter_consent: formData.newsletterConsent // Согласие на рассылку (boolean, может быть null)
+      }
+    ])
+    .select()  // Ключевой момент: если хочешь получить вставленные данные, нужно вызвать .select()
+
+  if (error) {
+    console.error('Ошибка вставки:', error)
+    // Здесь можно вернуть сообщение об ошибке пользователю
+    return { success: false, error: error.message }
+  }
+
+  console.log('Вставка успешна:', data)
+  return { success: true, data }
+}
+
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Предотвращаем стандартную отправку
+        
+        let isFormValid = true;
+        const fieldsToValidate = ['lastName', 'firstName', 'nickname', 'email', 'phone', 'dataConsent'];
+
+        // Проверяем каждое поле
+        fieldsToValidate.forEach(fieldId => {
+            if (!validateField(fieldId)) {
+                isFormValid = false;
+            }
+        });
+
+        // Если форма валидна
+        if (isFormValid) {
+            // Показываем сообщение об успехе
+            successMessage.style.display = 'block';
+            
+            // Очищаем форму
+            form.reset();
+            
+            // Скрываем все сообщения об ошибках (на всякий случай)
+            Object.keys(validationRules).forEach(fieldId => {
+                hideError(fieldId);
+            });
+
+            // Через 3 секунды скрываем сообщение об успехе
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        } else {
+            // Если есть ошибки, скрываем сообщение об успехе
+            successMessage.style.display = 'none';
+        }
+    });
+
+    /**
+     * Обработчик кнопки Отмена
+     */
+    cancelBtn.addEventListener('click', function() {
+        form.reset(); // Очищаем все поля
+        
+        // Скрываем все сообщения об ошибках
+        Object.keys(validationRules).forEach(fieldId => {
+            hideError(fieldId);
+        });
+
+        // Скрываем сообщение об успехе
+        successMessage.style.display = 'none';
+    });
+
+    // Добавляем слушатели событий для мгновенной валидации при потере фокуса (blur)
+    // Это улучшает пользовательский опыт
+    const inputs = form.querySelectorAll('input');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (validationRules[this.id]) {
+                validateField(this.id);
+            }
+        });
+        
+        // При изменении значения также можно скрывать ошибку, если она была
+        input.addEventListener('input', function() {
+            if (this.type !== 'checkbox') {
+                 hideError(this.id);
+            }
+        });
+    });
+
+</script>
+
+</body>
+</html>
